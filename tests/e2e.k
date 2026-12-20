@@ -11,5 +11,9 @@ fn main() {
     let bad = workflow_context::bind_context("unknown", "refs/heads/main", "roy", false);
     assert(!bad.ok && bad.rc == 1);
     assert(workflow_context::context_diagnostic(bad.rc) == "unsupported_workflow_event");
+    assert(workflow_context::context_diagnostic(2) == "missing_ref_or_actor");
+    assert(workflow_context::context_diagnostic(99) == "unknown_error");
+    let e2 = workflow_context::bind_context("push", "", "roy", false);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
