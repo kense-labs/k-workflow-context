@@ -1,7 +1,7 @@
 namespace workflow_context;
 
 import std;
-import .internal.core;
+import .internal.workflow_context_core;
 
 struct RunContext {
     ok:       bool = false,
@@ -18,7 +18,7 @@ fn context_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn bind_context(event_name: const u8[:], git_ref: const u8[:], actor: const u8[:], is_fork: bool) -> RunContext {
-    let ev_id = core::classify_event(event_name);
+    let ev_id = workflow_context_core::classify_event(event_name);
     if ev_id == 0 {
         return RunContext { ok: false, rc: 1, .. };
     }

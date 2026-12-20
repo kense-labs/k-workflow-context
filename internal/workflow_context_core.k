@@ -1,4 +1,4 @@
-namespace core;
+namespace workflow_context_core;
 
 import std;
 
