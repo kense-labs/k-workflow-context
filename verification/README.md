@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `67e2da3be201967a5dc61640b3fbe234eb0c872c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d81c64633a78982a975a84a2d183886327ce9ce1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为CI 事件上下文绑定器，校验触发事件名（push/pull_request/workflow_dispatch/schedule）、非空引用与触发者，对外部 fork PR 自动降权为非信任上下文。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 8 个，为假的有 12 个。
 - 输入边界为事件类型 × 分支引用 × fork 标志共 32 组上下文绑定校验。
