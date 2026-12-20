@@ -1,0 +1,8 @@
+{
+  "scope": "CI 事件上下文绑定器，校验触发事件名（push/pull_request/workflow_dispatch/schedule）、非空引用与触发者，对外部 fork PR 自动降权为非信任上下文。",
+  "domain": "事件类型 × 分支引用 × fork 标志共 32 组上下文绑定校验。",
+  "mutant": [
+    "    let trusted = !(ev_id == 2 && is_fork);",
+    "    let trusted = true;"
+  ]
+}
