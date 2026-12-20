@@ -1,6 +1,6 @@
 # k-workflow-context
 
-K0946 · 事件上下文绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0946 · 事件上下文绑定 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CI 事件上下文绑定器，校验触发事件名（push/pull_request/workflow_dispatch/schedule）、非空引用与触发者，对外部 fork PR 自动降权为非信任上下文。
 
@@ -11,7 +11,7 @@ CI 事件上下文绑定器，校验触发事件名（push/pull_request/workflow
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import workflow_context;`：
 
 ```sh
-k add kense-labs/k-workflow-context --version "^0.1.0"
+k add kense-labs/k-workflow-context --version "^0.1.1"
 k lock
 k audit
 ```
