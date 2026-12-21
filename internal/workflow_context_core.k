@@ -2,7 +2,7 @@ namespace workflow_context_core;
 
 import std;
 
-fn classify_event(ev: const u8[:]) -> i64 {
+inline fn classify_event(ev: const u8[:]) -> i64 {
     if ev == "push" { return 1; }
     if ev == "pull_request" { return 2; }
     if ev == "workflow_dispatch" { return 3; }

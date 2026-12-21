@@ -10,14 +10,14 @@ struct RunContext {
     trusted:  bool = false,
 }
 
-fn context_diagnostic(rc: i64) -> const u8[:] {
+inline fn context_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_workflow_event"; }
     if rc == 2 { return "missing_ref_or_actor"; }
     return "unknown_error";
 }
 
-fn bind_context(event_name: const u8[:], git_ref: const u8[:], actor: const u8[:], is_fork: bool) -> RunContext {
+inline fn bind_context(event_name: const u8[:], git_ref: const u8[:], actor: const u8[:], is_fork: bool) -> RunContext {
     let ev_id = workflow_context_core::classify_event(event_name);
     if ev_id == 0 {
         return RunContext { ok: false, rc: 1, .. };
